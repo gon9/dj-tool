@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DJ Tool</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <div class="header-inner">
+        <span class="logo">🎧 DJ TOOL</span>
+        <span class="subtitle">YouTube DJ — Turntable + Sampler</span>
+    </div>
+</header>
+
+<main>
+    <div class="decks-container">
+
+        <!-- ═══════════════════ DECK A ═══════════════════ -->
+        <div class="deck deck-a" id="deck-A">
+            <div class="deck-label">DECK A</div>
+
+            <div class="deck-body">
+                <!-- Turntable -->
+                <div class="turntable-col">
+                    <canvas class="turntable" id="turntable-A" width="160" height="160"></canvas>
+                </div>
+
+                <!-- Main controls -->
+                <div class="deck-main">
+                    <canvas class="waveform" id="waveform-A" width="400" height="72"></canvas>
+
+                    <div class="track-meta">
+                        <span class="track-title" id="title-A">— トラック未読込 —</span>
+                        <span class="track-time" id="time-A">0:00 / 0:00</span>
+                    </div>
+
+                    <div class="loading-indicator" id="loading-A">
+                        <div class="spinner"></div>
+                        <span id="status-A" class="deck-status">読み込み中...</span>
+                    </div>
+                    <div class="error-indicator" id="error-A" style="display:none">
+                        <span id="error-msg-A"></span>
+                    </div>
+
+                    <div class="controls" id="controls-A">
+                        <button class="btn btn-play" id="play-A" title="再生 / 一時停止">▶</button>
+                        <button class="btn btn-stop" id="stop-A" title="停止">■</button>
+                    </div>
+
+                    <div class="knobs">
+                        <div class="knob-group">
+                            <label class="knob-label">VOL</label>
+                            <input type="range" id="vol-A" min="0" max="150" value="100">
+                            <span class="knob-val" id="vol-val-A">100%</span>
+                        </div>
+                        <div class="knob-group">
+                            <label class="knob-label">LOW</label>
+                            <input type="range" id="low-A" min="-12" max="12" value="0" step="0.5">
+                            <span class="knob-val" id="low-val-A">0dB</span>
+                        </div>
+                        <div class="knob-group">
+                            <label class="knob-label">MID</label>
+                            <input type="range" id="mid-A" min="-12" max="12" value="0" step="0.5">
+                            <span class="knob-val" id="mid-val-A">0dB</span>
+                        </div>
+                        <div class="knob-group">
+                            <label class="knob-label">HIGH</label>
+                            <input type="range" id="high-A" min="-12" max="12" value="0" step="0.5">
+                            <span class="knob-val" id="high-val-A">0dB</span>
+                        </div>
+                    </div>
+
+                    <div class="loader-section">
+                        <div class="url-wrapper">
+                            <div class="url-row">
+                                <input type="text" class="url-input" id="url-A" placeholder="YouTube URL を貼り付け..." autocomplete="off">
+                                <button class="btn btn-load" id="load-A">LOAD</button>
+                            </div>
+                            <div class="history-dropdown" id="history-A"></div>
+                        </div>
+                        <div class="search-row">
+                            <input type="text" class="search-input" id="search-A" placeholder="YouTube を検索...">
+                            <button class="btn btn-search" id="search-btn-A">🔍</button>
+                        </div>
+                        <div class="search-results" id="results-A"></div>
+                    </div>
+                </div><!-- .deck-main -->
+            </div><!-- .deck-body -->
+        </div><!-- #deck-A -->
+
+        <!-- ═══════════════════ DECK B ═══════════════════ -->
+        <div class="deck deck-b" id="deck-B">
+            <div class="deck-label">DECK B</div>
+
+            <div class="deck-body">
+                <!-- Turntable -->
+                <div class="turntable-col">
+                    <canvas class="turntable" id="turntable-B" width="160" height="160"></canvas>
+                </div>
+
+                <!-- Main controls -->
+                <div class="deck-main">
+                    <canvas class="waveform" id="waveform-B" width="400" height="72"></canvas>
+
+                    <div class="track-meta">
+                        <span class="track-title" id="title-B">— トラック未読込 —</span>
+                        <span class="track-time" id="time-B">0:00 / 0:00</span>
+                    </div>
+
+                    <div class="loading-indicator" id="loading-B">
+                        <div class="spinner"></div>
+                        <span id="status-B" class="deck-status">読み込み中...</span>
+                    </div>
+                    <div class="error-indicator" id="error-B" style="display:none">
+                        <span id="error-msg-B"></span>
+                    </div>
+
+                    <div class="controls" id="controls-B">
+                        <button class="btn btn-play" id="play-B" title="再生 / 一時停止">▶</button>
+                        <button class="btn btn-stop" id="stop-B" title="停止">■</button>
+                    </div>
+
+                    <div class="knobs">
+                        <div class="knob-group">
+                            <label class="knob-label">VOL</label>
+                            <input type="range" id="vol-B" min="0" max="150" value="100">
+                            <span class="knob-val" id="vol-val-B">100%</span>
+                        </div>
+                        <div class="knob-group">
+                            <label class="knob-label">LOW</label>
+                            <input type="range" id="low-B" min="-12" max="12" value="0" step="0.5">
+                            <span class="knob-val" id="low-val-B">0dB</span>
+                        </div>
+                        <div class="knob-group">
+                            <label class="knob-label">MID</label>
+                            <input type="range" id="mid-B" min="-12" max="12" value="0" step="0.5">
+                            <span class="knob-val" id="mid-val-B">0dB</span>
+                        </div>
+                        <div class="knob-group">
+                            <label class="knob-label">HIGH</label>
+                            <input type="range" id="high-B" min="-12" max="12" value="0" step="0.5">
+                            <span class="knob-val" id="high-val-B">0dB</span>
+                        </div>
+                    </div>
+
+                    <div class="loader-section">
+                        <div class="url-wrapper">
+                            <div class="url-row">
+                                <input type="text" class="url-input" id="url-B" placeholder="YouTube URL を貼り付け..." autocomplete="off">
+                                <button class="btn btn-load" id="load-B">LOAD</button>
+                            </div>
+                            <div class="history-dropdown" id="history-B"></div>
+                        </div>
+                        <div class="search-row">
+                            <input type="text" class="search-input" id="search-B" placeholder="YouTube を検索...">
+                            <button class="btn btn-search" id="search-btn-B">🔍</button>
+                        </div>
+                        <div class="search-results" id="results-B"></div>
+                    </div>
+                </div><!-- .deck-main -->
+            </div><!-- .deck-body -->
+        </div><!-- #deck-B -->
+
+    </div><!-- .decks-container -->
+
+    <!-- ═══════════════════ CROSSFADER ═══════════════════ -->
+    <div class="crossfader-section">
+        <div class="crossfader-inner">
+            <span class="cf-label cf-a">A</span>
+            <div class="cf-track">
+                <input type="range" id="crossfader" min="0" max="100" value="50" title="クロスフェーダー">
+            </div>
+            <span class="cf-label cf-b">B</span>
+        </div>
+        <div class="cf-hint">← A寄り &nbsp;&nbsp; B寄り →</div>
+    </div>
+
+    <!-- ═══════════════════ SAMPLER PADS ═══════════════════ -->
+    <div class="sampler-section">
+        <div class="sampler-header">
+            <span class="sampler-title">SAMPLER PADS</span>
+            <div class="sampler-controls">
+                <span class="sampler-ctrl-label">録音元</span>
+                <button class="btn btn-src active" id="sampler-src-A" data-src="A">DECK A</button>
+                <button class="btn btn-src" id="sampler-src-B" data-src="B">DECK B</button>
+                <span class="sampler-ctrl-label" style="margin-left:10px">録音長</span>
+                <select id="sampler-len">
+                    <option value="0.5">0.5s</option>
+                    <option value="1" selected>1s</option>
+                    <option value="2">2s</option>
+                    <option value="4">4s</option>
+                </select>
+            </div>
+            <span class="sampler-hint">クリック=再生 &nbsp;|&nbsp; Shift+クリック=録音 &nbsp;|&nbsp; キー: Q W E R / A S D F / Z X C V / 1 2 3 4</span>
+        </div>
+        <div class="sampler-grid" id="sampler-grid">
+            <!-- 16 pads generated by app.js -->
+        </div>
+    </div>
+
+</main>
+
+<script src="app.js"></script>
+</body>
+</html>
